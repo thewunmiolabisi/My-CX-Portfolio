@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Downloads the Figma assets used by index.html into ./assets.
+# The Figma asset URLs are temporary (about 7 days from 1 Dec 2026), so run this soon.
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p assets
+
+BASE="https://www.figma.com/api/mcp/asset/652bdced-bef4-473d-a2bd-f74637c0b326"
+
+fetch() { # <remote file> <local name>
+  curl -fL --retry 2 -o "assets/$2" "$BASE/$1"
+  echo "saved assets/$2"
+}
+
+fetch b5a4e.png hero-photo.png
+fetch e8aa8.png about-texture.png
+fetch ff68d.svg logo.svg
+fetch 96541.svg icon-download.svg
+fetch 43678.svg heading-line.svg
+fetch 3db3a.svg icon-email.svg
+fetch d51ae.svg icon-phone.svg
